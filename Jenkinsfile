@@ -27,7 +27,7 @@ pipeline {
                     sh '''
                         set +x
                         export TF_VAR_private_key_path="$SSH_KEY"
-                        terraform init
+                       terraform init -input=false
                     '''
                 }
             }
