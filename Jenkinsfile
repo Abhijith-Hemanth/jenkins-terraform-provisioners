@@ -4,7 +4,7 @@ pipeline {
     environment {
         // Use the same values from your local terraform.tfvars
         TF_VAR_aws_region                = 'us-east-1'
-        TF_VAR_ami_id                    = '3.90.251.140'
+        TF_VAR_ami_id                    = 'ami-0f9601fd6d013c5fe'
         TF_VAR_instance_type             = 't2.micro'
         TF_VAR_key_name                  = 'mykeyee'
         TF_VAR_jenkins_security_group_id = 'sg-0878c8758031a200e'
