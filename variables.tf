@@ -23,3 +23,7 @@ variable "private_key_path" {
   description = "Path to SSH private key"
   type        = string
 }
+variable "jenkins_security_group_id" {
+  description = "Security group ID of Jenkins EC2"
+  type        = string
+}
