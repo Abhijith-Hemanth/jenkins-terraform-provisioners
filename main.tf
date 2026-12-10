@@ -19,13 +19,13 @@ resource "aws_security_group" "web_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-ingress {
-  description     = "SSH from Jenkins EC2"
-  from_port       = 22
-  to_port         = 22
-  protocol        = "tcp"
-  security_groups = [var.jenkins_security_group_id]
-}
+  ingress {
+    description     = "SSH from Jenkins EC2"
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    security_groups = [var.jenkins_security_group_id]
+  }
 
   egress {
     from_port   = 0
