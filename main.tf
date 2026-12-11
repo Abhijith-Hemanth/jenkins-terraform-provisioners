@@ -46,7 +46,7 @@ resource "aws_instance" "web" {
 # Website Deployment
 resource "terraform_data" "website_deployment" {
   triggers_replace = [
-    "Website updated automatically through Jenkins!"
+    "Website  again  1 updated automatically through Jenkins!"
   ]
 
   connection {
@@ -61,7 +61,7 @@ resource "terraform_data" "website_deployment" {
       "sudo dnf install nginx -y",
       "sudo systemctl enable nginx",
       "sudo systemctl start nginx",
-      "echo '<h1>Website  again  updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
+      "echo '<h1>Website  again  1 updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
     ]
   }
 }
