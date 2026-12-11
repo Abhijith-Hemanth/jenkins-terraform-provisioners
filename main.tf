@@ -61,7 +61,7 @@ resource "terraform_data" "website_deployment" {
       "sudo dnf install nginx -y",
       "sudo systemctl enable nginx",
       "sudo systemctl start nginx",
-      "echo '<h1>Website updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
+      "echo '<h1>Website  again  updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
     ]
   }
 }
