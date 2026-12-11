@@ -5,12 +5,12 @@ resource "aws_security_group" "web_sg" {
   description = "Allow SSH and HTTP traffic"
 
   ingress {
-    description     = "SSH from Jenkins EC2"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    security_groups = [var.jenkins_security_group_id]
-  }
+  description     = "SSH from Jenkins EC2"
+  from_port       = 22
+  to_port         = 22
+  protocol        = "tcp"
+  security_groups = [var.jenkins_security_group_id]
+}
   ingress {
     description = "HTTP"
     from_port   = 80
@@ -60,7 +60,7 @@ resource "aws_instance" "web" {
       "sudo dnf install nginx -y",
       "sudo systemctl enable nginx",
       "sudo systemctl start nginx",
-      "echo '<h1>Website updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
+      "echo '<h1>My Website updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
     ]
   }
 }
