@@ -60,7 +60,7 @@ resource "aws_instance" "web" {
       "sudo dnf install nginx -y",
       "sudo systemctl enable nginx",
       "sudo systemctl start nginx",
-      "echo '<h1>Hello from Terraform and Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
+      "echo '<h1>Website updated automatically through Jenkins!</h1>' | sudo tee /usr/share/nginx/html/index.html"
     ]
   }
 }
