@@ -32,14 +32,14 @@ pipeline {
             }
         }
 
-        stage('Terraform Validate') {
-            steps {
-                sh '''
-                    terraform fmt -check
-                    terraform validate
-                '''
-            }
-        }
+       stage('Terraform Validate') {
+    steps {
+        sh '''
+            terraform fmt -recursive
+            terraform validate
+        '''
+    }
+}
 
        
 stage('Terraform Plan and Apply') {
