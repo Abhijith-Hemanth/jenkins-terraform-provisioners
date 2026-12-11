@@ -2,11 +2,11 @@ pipeline {
     agent any
 
     environment {
-        TF_VAR_aws_region                = 'us-east-1'
-        TF_VAR_ami_id                    = 'ami-00be561c77abfcb70'
-        TF_VAR_instance_type             = 't2.micro'
-        TF_VAR_key_name                  = 'mykeyee'
-        TF_VAR_jenkins_security_group_id = 'sg-0dc9e8a64a3490fbf'
+        TF_VAR_aws_region                = 'YOUR_AWS_REGION'
+        TF_VAR_ami_id                    = 'YOUR_AMI_ID'
+        TF_VAR_instance_type             = 'YOUR_INSTANCE_TYPE'
+        TF_VAR_key_name                  = 'YOUR_KEY_PAIR_NAME'
+        TF_VAR_jenkins_security_group_id = 'YOUR_JENKINS_SECURITY_GROUP_ID'
     }
 
     stages {

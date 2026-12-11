@@ -1,7 +1,7 @@
 
 terraform {
   backend "s3" {
-    bucket       = "jenkins-terraform-state-2026-abhijith"
+    bucket       = "YOUR_TERRAFORM_STATE_BUCKET"
     key          = "jenkins-terraform/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
