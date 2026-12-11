@@ -41,35 +41,29 @@ pipeline {
             }
         }
 
-        stage('Terraform Plan') {
-            steps {
-                withCredentials([
-                    file(credentialsId: 'frontend-ssh-key', variable: 'SSH_KEY')
-                ]) {
-                    sh '''
-                        set +x
-                        export TF_VAR_private_key_path="$SSH_KEY"
-                        terraform plan -input=false -out=tfplan
-                    '''
-                }
-            }
-        }
+       
+stage('Terraform Plan and Apply') {
+    steps {
+        withCredentials([
+            file(credentialsId: 'frontend-ssh-key', variable: 'SSH_KEY')
+        ]) {
+            sh '''
+                set +x
+                export TF_VAR_private_key_path="$SSH_KEY"
+                terraform plan -input=false -out=tfplan
+            '''
 
-        stage('Approval') {
-            steps {
-                input message: 'Review the Terraform plan. Do you want to apply these changes?',
-                      ok: 'Yes, Apply'
-            }
-        }
+            input message: 'Review the Terraform plan. Do you want to apply these changes?',
+                  ok: 'Yes, Apply'
 
-        stage('Terraform Apply') {
-            steps {
-                sh '''
-                    set +x
-                    terraform apply -input=false -auto-approve tfplan
-                '''
-            }
+            sh '''
+                set +x
+                terraform apply -input=false -auto-approve tfplan
+            '''
         }
+    }
+}
+
 
         stage('Show Website URL') {
             steps {
