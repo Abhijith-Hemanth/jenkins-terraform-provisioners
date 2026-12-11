@@ -5,12 +5,12 @@ resource "aws_security_group" "web_sg" {
   description = "Allow SSH and HTTP traffic"
 
   ingress {
-    description     = "SSH from Jenkins EC2"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    security_groups = [var.jenkins_security_group_id]
-  }
+  description     = "SSH from Jenkins EC2"
+  from_port       = 22
+  to_port         = 22
+  protocol        = "tcp"
+  security_groups = [var.jenkins_security_group_id]
+}
   ingress {
     description = "HTTP"
     from_port   = 80
@@ -50,7 +50,7 @@ resource "aws_instance" "web" {
     type        = "ssh"
     user        = "ec2-user"
     private_key = file(var.private_key_path)
-    host        = self.public_ip
+    host        = self.private_ip
   }
 
   # Install Nginx using remote-exec
